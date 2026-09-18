@@ -1,7 +1,7 @@
 name: advisory-board
-version: "1.0.0"
+version: "2.0.0"
 short-title: "Advisory Board"
-description: "Board de 11 conselheiros estrategicos — Ray Dalio, Charlie Munger, Naval Ravikant, Peter Thiel, Reid Hoffman, Simon Sinek, Brene Brown, e mais."
+description: "Board comprimido com 3 conselheiros sintéticos que debatem entre si. Cada conselheiro concentra a sabedoria de múltiplos pensadores reais (Dalio, Munger, Naval, Thiel, Sivers, Chouinard, Sinek, Hoffman, Brown, Lencioni). Estrutura: 1 chair + 3 vozes opostas para debate produtivo."
 author: "Synkra AIOS"
 license: MIT
 slashPrefix: "advisory-board"
@@ -18,20 +18,17 @@ tags:
   - scaling
   - purpose
   - entrepreneurship
+  - compressed-squad
+  - multi-perspective-debate
 
 components:
   agents:
+    # Tier 0 — Orchestrator
     - board-chair.md
-    - ray-dalio.md
-    - charlie-munger.md
-    - naval-ravikant.md
-    - peter-thiel.md
-    - reid-hoffman.md
-    - simon-sinek.md
-    - brene-brown.md
-    - patrick-lencioni.md
-    - derek-sivers.md
-    - yvon-chouinard.md
+    # Tier 1 — Synthetic Advisors (debate among themselves)
+    - systems-mind.md       # Dalio + Munger + Naval
+    - contrarian-mind.md    # Thiel + Sivers + Chouinard
+    - human-mind.md         # Sinek + Hoffman + Brown + Lencioni
   tasks:
     - convene-board.md
     - diagnose.md
@@ -48,3 +45,34 @@ components:
 
 config:
   extends: extend
+
+compression:
+  version: 2.0.0
+  original_agents_count: 11
+  compressed_agents_count: 4
+  token_reduction_estimate: "~65%"
+  original_thinkers_preserved:
+    systems-mind: [Ray Dalio, Charlie Munger, Naval Ravikant]
+    contrarian-mind: [Peter Thiel, Derek Sivers, Yvon Chouinard]
+    human-mind: [Simon Sinek, Reid Hoffman, Brené Brown, Patrick Lencioni]
+  legacy_agent_files:
+    # Mantidos em disco para referência, não mais carregados pelo squad
+    - ray-dalio.md
+    - charlie-munger.md
+    - naval-ravikant.md
+    - peter-thiel.md
+    - reid-hoffman.md
+    - simon-sinek.md
+    - brene-brown.md
+    - patrick-lencioni.md
+    - derek-sivers.md
+    - yvon-chouinard.md
+
+debate_protocol:
+  rounds:
+    - round_1: "Posições iniciais independentes — ordem fixa: systems → contrarian → human"
+    - round_2: "Debate cruzado — cada um responde aos outros 2"
+    - round_3: "Pergunta crítica do usuário — todos respondem em paralelo"
+    - synthesis: "Board Chair consolida em formato estruturado"
+  citation_rule: "Cada argumento DEVE citar qual pensador real está falando (ex: [Munger], [Thiel])"
+  consensus_rule: "Divergência não-resolvida deve ser registrada, não suprimida"

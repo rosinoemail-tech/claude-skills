@@ -1,7 +1,7 @@
 name: data-squad
-version: "1.0.0"
+version: "2.0.0"
 short-title: "Data Squad"
-description: "Squad de 7 estrategistas data-driven — analytics (Kaushik), CLV (Fader), growth (Ellis), community (Spinks), customer success (Mehta), audience (Kao)."
+description: "Data Squad comprimido — 1 chief + 3 sintéticos cobrindo analytics/CLV (Kaushik+Fader), growth/audience (Ellis+Kao) e CS/community (Mehta+Spinks)."
 author: "Synkra AIOS"
 license: MIT
 slashPrefix: "data-squad"
@@ -18,16 +18,14 @@ tags:
   - clv
   - metrics
   - retention
+  - compressed-squad
 
 components:
   agents:
     - data-chief.md
-    - avinash-kaushik.md
-    - peter-fader.md
-    - sean-ellis.md
-    - wes-kao.md
-    - nick-mehta.md
-    - david-spinks.md
+    - analytics-mind.md
+    - growth-mind.md
+    - community-mind.md
   tasks:
     - analyze-data.md
     - build-audience.md
@@ -44,3 +42,27 @@ components:
 
 config:
   extends: extend
+
+compression:
+  version: 2.0.0
+  original_agents_count: 7
+  compressed_agents_count: 4
+  token_reduction_estimate: "~43%"
+  original_thinkers_preserved:
+    analytics-mind: [Avinash Kaushik, Peter Fader]
+    growth-mind: [Sean Ellis, Wes Kao]
+    community-mind: [Nick Mehta, David Spinks]
+  legacy_agent_files:
+    - avinash-kaushik.md
+    - peter-fader.md
+    - sean-ellis.md
+    - wes-kao.md
+    - nick-mehta.md
+    - david-spinks.md
+
+debate_protocol:
+  rounds:
+    - round_1: "analytics → growth → community"
+    - round_2: "Cruzamento sobre rigor vs velocidade vs retenção"
+    - round_3: "Chief pergunta a UMA métrica das próximas 4 semanas"
+    - synthesis: "North Star + KPIs + Experimento + Plano de retenção"

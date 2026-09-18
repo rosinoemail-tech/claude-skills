@@ -1,0 +1,69 @@
+name: wf-new-project
+description: Fluxo completo para projetos novos — da ideia bruta ao brief aprovado e handoff
+type: workflow
+squad: milliuma-squad
+
+trigger:
+  conditions:
+    - project_type: new
+    - user_intent_includes: ["nova ideia", "criar do zero", "tenho uma ideia"]
+
+steps:
+  - id: step-1-detect
+    task: detect-project-type
+    agent: genesis-chief
+    description: Confirmar que é projeto novo
+    on_success: step-2-activate-idealizer
+    on_unclear: ask_user
+
+  - id: step-2-activate-idealizer
+    agent: idealizer
+    description: Anunciar ativação ao usuário
+    output: "Idealizer ativo. Vou conduzir a ideação com você."
+
+  - id: step-3-extraction
+    task: ideate-new-project
+    phase: extraction
+    agent: idealizer
+    description: Extrair as 7 dimensões do brief (uma pergunta por turno)
+    repeats_until: all_dimensions_have_provisional_answers
+
+  - id: step-4-multi-ai-debate
+    task: debate-with-external-ais
+    agent: idealizer
+    tools_used: [consult-gpt, consult-gemini]
+    description: Validar brief provisório com ChatGPT e Gemini
+    output: synthesized_insights
+
+  - id: step-5-refinement
+    task: ideate-new-project
+    phase: refinement
+    agent: idealizer
+    description: Loop de refinamento até "está 100%" em cada dimensão
+    repeats_until: all_dimensions_approved_explicitly
+
+  - id: step-6-generate-brief
+    task: generate-brief
+    agent: idealizer
+    description: Produzir documento estruturado final
+
+  - id: step-7-internal-review
+    task: review
+    agent: genesis-chief
+    description: Review do brief antes do handoff
+    on_fail: return_to_step_5
+
+  - id: step-8-user-final-approval
+    agent: genesis-chief
+    description: Confirmação explícita do usuário para envio ao Orchestrador
+    requires: explicit_user_yes
+
+  - id: step-9-handoff
+    task: handoff-to-orchestrator
+    agent: genesis-chief
+    description: Empacotar e enviar ao Orchestrador principal
+    output: handoff_package
+
+end:
+  state: brief_delivered_to_orchestrator
+  next_squad: determined_by_brief.recommended_squads[0]

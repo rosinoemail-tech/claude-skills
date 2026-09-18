@@ -1,0 +1,78 @@
+name: wf-existing-project
+description: Fluxo completo para projetos existentes — diagnóstico, plano de fases e handoff
+type: workflow
+squad: milliuma-squad
+
+trigger:
+  conditions:
+    - project_type: existing
+    - user_intent_includes: ["já temos", "auditar", "continuar", "projeto existente"]
+
+steps:
+  - id: step-1-detect
+    task: detect-project-type
+    agent: genesis-chief
+    description: Confirmar que é projeto existente
+    on_success: step-2-activate-strategist
+    on_unclear: ask_user
+
+  - id: step-2-activate-strategist
+    agent: strategist
+    description: Anunciar ativação ao usuário
+    output: "Strategist ativo. Vou ler o projeto antes de propor qualquer coisa."
+
+  - id: step-3-mapping
+    task: analyze-existing-project
+    phase: mapping
+    agent: strategist
+    description: Coletar localização, estado, dor e docs do usuário
+
+  - id: step-4-deep-read
+    task: analyze-existing-project
+    phase: deep_read
+    agent: strategist
+    description: Ler estrutura, README, configs, git log e briefs anteriores
+
+  - id: step-5-validate-diagnosis
+    task: debate-with-external-ais
+    agent: strategist
+    tools_used: [consult-gpt, consult-gemini]
+    focus: "Estou interpretando este projeto corretamente?"
+    description: Stress-test do diagnóstico com IAs externas + confirmação do usuário
+
+  - id: step-5b-rethink-check
+    agent: strategist
+    description: Avaliar se projeto precisa ser repensado do zero
+    on_yes: redirect_to_idealizer
+    on_no: step-6-generate-plan
+
+  - id: step-6-generate-plan
+    task: generate-execution-plan
+    agent: strategist
+    description: Produzir plano de fases com critério de saída por fase
+
+  - id: step-7-internal-review
+    task: review
+    agent: genesis-chief
+    description: Review do plano antes do handoff
+    on_fail: return_to_step_6
+
+  - id: step-8-user-final-approval
+    agent: genesis-chief
+    description: Confirmação explícita do usuário
+    requires: explicit_user_yes
+
+  - id: step-9-handoff
+    task: handoff-to-orchestrator
+    agent: genesis-chief
+    description: Empacotar plano e enviar ao Orchestrador principal
+    output: handoff_package
+
+end:
+  state: plan_delivered_to_orchestrator
+  next_squad: determined_by_plan.phases[0].squads[0]
+
+alternative_branches:
+  redirect_to_idealizer:
+    description: Projeto precisa ser repensado do zero
+    next_workflow: wf-new-project

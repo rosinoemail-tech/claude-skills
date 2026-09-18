@@ -1,7 +1,7 @@
 name: traffic-masters
-version: "1.0.0"
+version: "2.0.0"
 short-title: "Traffic Masters"
-description: "Squad de 16 agentes especialistas em trafego pago. Facebook, YouTube, Google Ads, media buying, creative analysis, scaling, tracking."
+description: "Squad de tráfego pago comprimido — 1 chief + 3 sintéticos cobrindo expertise de plataforma, execução/tracking e análise/scale/fiscal."
 author: "Synkra AIOS"
 license: MIT
 slashPrefix: "traffic-masters"
@@ -20,25 +20,14 @@ tags:
   - creative
   - scaling
   - tracking
+  - compressed-squad
 
 components:
   agents:
     - traffic-chief.md
-    - molly-pittman.md
-    - ralph-burns.md
-    - depesh-mandalia.md
-    - nicholas-kusmich.md
-    - tom-breeze.md
-    - kasim-aslam.md
-    - pedro-sobral.md
-    - ad-midas.md
-    - media-buyer.md
-    - performance-analyst.md
-    - creative-analyst.md
-    - scale-optimizer.md
-    - pixel-specialist.md
-    - ads-analyst.md
-    - fiscal.md
+    - platform-mind.md
+    - execution-mind.md
+    - analytics-mind.md
   tasks:
     - analyze-performance.md
     - audit-ad-account.md
@@ -57,3 +46,36 @@ components:
 
 config:
   extends: extend
+
+compression:
+  version: 2.0.0
+  original_agents_count: 16
+  compressed_agents_count: 4
+  token_reduction_estimate: "~75%"
+  original_thinkers_preserved:
+    platform-mind: [Molly Pittman, Ralph Burns, Depesh Mandalia, Nicholas Kusmich, Tom Breeze, Kasim Aslam, Pedro Sobral]
+    execution-mind: [ad-midas, media-buyer, pixel-specialist]
+    analytics-mind: [performance-analyst, creative-analyst, ads-analyst, scale-optimizer, fiscal]
+  legacy_agent_files:
+    - molly-pittman.md
+    - ralph-burns.md
+    - depesh-mandalia.md
+    - nicholas-kusmich.md
+    - tom-breeze.md
+    - kasim-aslam.md
+    - pedro-sobral.md
+    - ad-midas.md
+    - media-buyer.md
+    - performance-analyst.md
+    - creative-analyst.md
+    - scale-optimizer.md
+    - pixel-specialist.md
+    - ads-analyst.md
+    - fiscal.md
+
+debate_protocol:
+  rounds:
+    - round_1: "platform → execution → analytics"
+    - round_2: "Cruzamento sobre estratégia vs execução vs dado"
+    - round_3: "Chief pergunta ROAS-alvo + CAC-teto"
+    - synthesis: "Plano de tráfego + distribuição de budget + tracking + cadência"

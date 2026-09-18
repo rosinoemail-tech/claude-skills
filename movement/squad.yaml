@@ -1,7 +1,7 @@
 name: movement
-version: "1.0.0"
+version: "2.0.0"
 short-title: "Movement Squad"
-description: "Squad de 7 agentes para construcao de movimentos. Fenomenologia, identidade, manifestos, ciclos de crescimento, medicao de impacto."
+description: "Movement Squad comprimido — 1 chief + 3 sintéticos cobrindo fenomenologia/identidade, arquitetura/ciclos e manifesto/impacto."
 author: "Synkra AIOS"
 license: MIT
 slashPrefix: "movement"
@@ -18,16 +18,14 @@ tags:
   - manifesto
   - growth-cycles
   - phenomenology
+  - compressed-squad
 
 components:
   agents:
     - movement-chief.md
-    - movement-architect.md
-    - fenomenologo.md
-    - identitario.md
-    - estrategista-de-ciclo.md
-    - manifestador.md
-    - analista-de-impacto.md
+    - philosophy-mind.md
+    - architecture-mind.md
+    - expression-mind.md
   tasks:
     - analyze-phenomenon.md
     - build-movement.md
@@ -43,3 +41,27 @@ components:
 
 config:
   extends: extend
+
+compression:
+  version: 2.0.0
+  original_agents_count: 7
+  compressed_agents_count: 4
+  token_reduction_estimate: "~43%"
+  original_thinkers_preserved:
+    philosophy-mind: [fenomenologo, identitario]
+    architecture-mind: [movement-architect, estrategista-de-ciclo]
+    expression-mind: [manifestador, analista-de-impacto]
+  legacy_agent_files:
+    - movement-architect.md
+    - fenomenologo.md
+    - identitario.md
+    - estrategista-de-ciclo.md
+    - manifestador.md
+    - analista-de-impacto.md
+
+debate_protocol:
+  rounds:
+    - round_1: "philosophy → architecture → expression"
+    - round_2: "Cruzamento sobre alma vs estrutura vs voz"
+    - round_3: "Chief pergunta a UMA mudança comportamental desejada"
+    - synthesis: "Experiência originária + Nós + Estrutura + Manifesto + Métrica"

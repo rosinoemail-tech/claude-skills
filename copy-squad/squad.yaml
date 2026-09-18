@@ -1,27 +1,38 @@
+# ⚠️ DEPRECATED — DO NOT USE
+#
+# Esta squad foi substituída por `copy-master` (v2.0 comprimido).
+# Razão: copy-master cobre todos os agentes desta + 10 adicionais (Caples, Reeves,
+# Hormozi, Wiebe, Cialdini, Voss, Klaff, Warren, Suby, Albuquerque), e está
+# comprimido em 4 agentes (1 chief + 3 sintéticos).
+#
+# Esta squad permanece em disco apenas para histórico. NÃO ATIVAR em novos projetos.
+# Em algum momento futuro, será removida definitivamente.
+#
+# → Use: /copy-master
+
 name: copy-squad
 version: "1.0.0"
-short-title: "Copy Squad"
-description: "Squad de elite com 23 agentes de copywriting — 22 copywriters lendários + 1 orquestrador. Cobre direct response, email, funis, VSLs, cartas de vendas, ofertas e copywriting de marca."
+short-title: "Copy Squad (DEPRECATED)"
+deprecated: true
+deprecated_since: "2026-05-13"
+deprecated_reason: "Substituída por copy-master (v2.0 comprimido). Mais agentes cobertos, estrutura mais eficiente."
+replaced_by: copy-master
+removal_planned: "Em revisão futura — manter no disco até decisão explícita"
+description: "[DEPRECATED] Squad antiga de 23 agentes de copywriting. USE copy-master EM VEZ DESTA. Mantida no disco apenas para histórico."
 author: "Synkra AIOS"
 license: MIT
-slashPrefix: "copy-squad"
+slashPrefix: "copy-squad-deprecated"
 
 aios:
   minVersion: "4.0.0"
   type: squad
+  status: deprecated
 
 tags:
+  - deprecated
+  - legacy
   - copywriting
-  - direct-response
-  - sales-letter
-  - email
-  - vsl
-  - funnel
-  - headline
-  - offer
-  - ad-copy
-  - launch
-  - brand-copy
+  - replaced
 
 components:
   agents:
@@ -54,7 +65,6 @@ components:
     - parris-lampropoulos.md
     - david-deutsch.md
   tasks:
-    # Writing Tasks
     - write-headline.md
     - write-sales-letter.md
     - write-vsl-script.md
@@ -64,7 +74,6 @@ components:
     - write-bullets.md
     - create-funnel-copy.md
     - create-offer.md
-    # Analysis & Review Tasks
     - analyze-copy.md
     - critique-copy.md
     - diagnose.md
@@ -78,10 +87,23 @@ components:
 config:
   extends: extend
 
-# Tier Architecture (metadata — not required by schema, enriches routing)
-# tier_architecture:
-#   tier_0: Orchestration — copy-chief
-#   tier_1a: Direct Response Legends — gary-halbert, eugene-schwartz, claude-hopkins, gary-bencivenga, robert-collier, john-carlton, jim-rutz
-#   tier_1b: Modern Copy & Funnels — dan-kennedy, frank-kern, russell-brunson, todd-brown, stefan-georgi, jon-benson, ry-schwartz
-#   tier_1c: Email & Relationship — ben-settle, andre-chaperon, dan-koe
-#   tier_1d: Offers & Sales Pages — joe-sugarman, david-ogilvy, clayton-makepeace, parris-lampropoulos, david-deutsch
+migration:
+  from: copy-squad
+  to: copy-master
+  mapping:
+    copy-chief: copy-master-chief
+    "Tier 1A (Direct Response Legends)": legacy-mind
+    "Tier 1B (Modern Copy & Funnels)": modern-mind
+    "Tier 1C (Email & Relationship)": modern-mind
+    "Tier 1D (Offers & Sales Pages)": "legacy-mind + modern-mind"
+  added_in_copy_master:
+    - John Caples
+    - Rosser Reeves
+    - Sabri Suby
+    - Evaldo Albuquerque
+    - Alex Hormozi
+    - Joanna Wiebe
+    - Robert Cialdini (persuasion-mind)
+    - Blair Warren (persuasion-mind)
+    - Chris Voss (persuasion-mind)
+    - Oren Klaff (persuasion-mind)

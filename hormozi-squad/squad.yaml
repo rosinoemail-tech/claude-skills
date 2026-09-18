@@ -1,7 +1,7 @@
 name: hormozi-squad
-version: "1.0.0"
+version: "2.0.0"
 short-title: "Hormozi Squad"
-description: "Squad de 16 agentes implementando os frameworks de Alex Hormozi. Offers, leads, pricing, sales, content, hooks, launch, retention, scaling."
+description: "Squad Hormozi comprimido — 1 chief + 3 sintéticos cobrindo ofertas, aquisição e escala. Debate focado no gargalo da semana."
 author: "Synkra AIOS"
 license: MIT
 slashPrefix: "hormozi-squad"
@@ -20,25 +20,14 @@ tags:
   - content
   - hooks
   - business
+  - compressed-squad
 
 components:
   agents:
     - hormozi-chief.md
-    - hormozi-advisor.md
-    - hormozi-offers.md
-    - hormozi-leads.md
-    - hormozi-pricing.md
-    - hormozi-copy.md
-    - hormozi-ads.md
-    - hormozi-content.md
-    - hormozi-hooks.md
-    - hormozi-launch.md
-    - hormozi-closer.md
-    - hormozi-workshop.md
-    - hormozi-retention.md
-    - hormozi-scale.md
-    - hormozi-models.md
-    - hormozi-audit.md
+    - offer-mind.md
+    - acquisition-mind.md
+    - scale-mind.md
   tasks:
     - audit-business.md
     - close-sale.md
@@ -58,3 +47,36 @@ components:
 
 config:
   extends: extend
+
+compression:
+  version: 2.0.0
+  original_agents_count: 16
+  compressed_agents_count: 4
+  token_reduction_estimate: "~75%"
+  original_roles_preserved:
+    offer-mind: [hormozi-offers, hormozi-leads, hormozi-pricing, hormozi-advisor]
+    acquisition-mind: [hormozi-ads, hormozi-content, hormozi-hooks, hormozi-copy]
+    scale-mind: [hormozi-closer, hormozi-workshop, hormozi-retention, hormozi-launch, hormozi-scale, hormozi-models, hormozi-audit]
+  legacy_agent_files:
+    - hormozi-advisor.md
+    - hormozi-offers.md
+    - hormozi-leads.md
+    - hormozi-pricing.md
+    - hormozi-copy.md
+    - hormozi-ads.md
+    - hormozi-content.md
+    - hormozi-hooks.md
+    - hormozi-launch.md
+    - hormozi-closer.md
+    - hormozi-workshop.md
+    - hormozi-retention.md
+    - hormozi-scale.md
+    - hormozi-models.md
+    - hormozi-audit.md
+
+debate_protocol:
+  rounds:
+    - round_1: "offer → acquisition → scale"
+    - round_2: "Cruzamento sobre gargalo identificado"
+    - round_3: "Chief pergunta: qual é O ÚNICO gargalo da semana?"
+    - synthesis: "Uma ação para a semana + 3 ações para 90 dias"

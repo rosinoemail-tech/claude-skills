@@ -1,0 +1,131 @@
+name: milliuma-squad
+version: "2.0.0"
+short-title: "Milliuma Squad (com Design)"
+description: "Porta de entrada de todo projeto + capacidade de design integrada. Coordena gênese (idealizer/strategist) e, quando o usuário pede layout/UX/UI, ativa o design-chief e seus 3 sintéticos (system-mind, experience-mind, craft-mind) na mesma sessão, sem precisar de handoff externo. Antiga design-squad foi absorvida em 2026-05-14."
+author: "Synkra AIOS"
+license: MIT
+slashPrefix: "milliuma"
+
+aios:
+  minVersion: "4.0.0"
+  type: squad
+
+tags:
+  - ideation
+  - intake
+  - strategy
+  - project-genesis
+  - multi-ai-debate
+  - orchestration
+  - briefing
+  - diagnosis
+  - design-systems
+  - ux
+  - ui
+  - atomic-design
+
+components:
+  agents:
+    # Tier 0 — Orchestrator
+    - genesis-chief.md
+    # Tier 1 — Project Entry Specialists
+    - idealizer.md
+    - strategist.md
+    # Tier 1 — Design (absorvido de design-squad v2.0)
+    - design-chief.md
+    - system-mind.md
+    - experience-mind.md
+    - craft-mind.md
+    # Legacy thinkers preservados (referência histórica do design-squad)
+    - brad-frost.md
+    - dan-mall.md
+    - dave-malouf.md
+    - design-system-architect.md
+    - ux-designer.md
+    - visual-generator.md
+    - ui-engineer.md
+  tasks:
+    # Genesis
+    - detect-project-type.md
+    - ideate-new-project.md
+    - analyze-existing-project.md
+    - debate-with-external-ais.md
+    - generate-brief.md
+    - generate-execution-plan.md
+    - handoff-to-orchestrator.md
+    - diagnose.md
+    - review.md
+    # Design (absorvido)
+    - audit-design.md
+    - create-component-spec.md
+    - create-design-system.md
+    - design-ux-flow.md
+    - design-diagnose.md
+    - generate-handoff.md
+    - design-review.md
+    - setup-design-ops.md
+  workflows:
+    - wf-new-project.yaml
+    - wf-existing-project.yaml
+    - wf-design-system-creation.yaml
+    - wf-feature-design.yaml
+  checklists:
+    - output-quality.md
+    - design-output-quality.md
+  tools:
+    - consult-gpt.md
+    - consult-gemini.md
+    - model-router.md      # roteamento de modelo por tarefa/squad, adicionado 2026-05-24
+    - frontend-design.md   # anti-AI-slop estético, adicionado 2026-05-15 do anthropics/skills
+    - taste-skill.md       # anti-AI-slop técnico (React/Next.js/Framer), adicionado 2026-05-24 de Leonxlnx/taste-skill
+  data:
+    - design-patterns-catalog.yaml
+    - routing-catalog.yaml
+
+config:
+  extends: extend
+
+routing_matrix:
+  new_project:
+    primary: idealizer
+    secondary: genesis-chief
+    triggers: ["nova ideia", "novo projeto", "quero criar", "tenho uma ideia", "do zero", "começar projeto"]
+  existing_project:
+    primary: strategist
+    secondary: genesis-chief
+    triggers: ["projeto existente", "já tenho", "analisar projeto", "continuar projeto", "auditar", "diagnosticar"]
+  multi_ai_debate:
+    primary: idealizer
+    secondary: strategist
+    triggers: ["debate com gpt", "validar com gemini", "consultar outras ias", "validação cruzada"]
+  design:
+    primary: design-chief
+    secondary: genesis-chief
+    triggers: ["layout", "design", "ui", "ux", "interface", "redesenhar", "tela", "componente", "design system", "tipografia", "paleta", "wireframe", "mockup", "figma"]
+  handoff:
+    primary: genesis-chief
+    triggers: ["aprovar brief", "enviar para orquestrador", "finalizar gênese", "passar para squad"]
+
+external_integrations:
+  chatgpt:
+    method: playwright_mcp
+    url: https://chatgpt.com
+    auth: persistent_session
+    model: GPT-5.5 (Auto)
+    role: devils_advocate
+  gemini:
+    method: playwright_mcp
+    url: https://gemini.google.com
+    auth: persistent_session
+    model: Gemini 3.1 Pro
+    role: structured_analyst
+
+absorption_history:
+  - date: 2026-05-14
+    absorbed: design-squad v2.0.0
+    reason: "Decisão do usuário de centralizar capacidade de design dentro da milliuma para evitar handoff externo durante gênese."
+    backup: ".backups/design-squad-prefuse-20260514-1830.zip"
+    breaking_changes:
+      - "/design-squad deixa de existir como skill standalone"
+      - "tasks renomeadas: diagnose.md → design-diagnose.md, review.md → design-review.md"
+      - "checklist renomeado: output-quality.md (do design) → design-output-quality.md"

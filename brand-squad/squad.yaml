@@ -1,7 +1,7 @@
 name: brand-squad
-version: "1.0.0"
+version: "2.0.0"
 short-title: "Brand Squad"
-description: "O squad definitivo de estratégia de marca — 10 pensadores lendários de branding clonados como agentes de IA, mais 4 especialistas funcionais e 1 orquestrador. Cobre brand equity, posicionamento, identidade, arquitetura e crescimento."
+description: "Squad de marca comprimido — 1 chief + 3 sintéticos cobrindo equity (ciência), posicionamento (mensagem) e identidade (expressão)."
 author: "Synkra AIOS"
 license: MIT
 slashPrefix: "brand-squad"
@@ -21,36 +21,18 @@ tags:
   - brand-equity
   - brand-architecture
   - luxury
+  - compressed-squad
 
 components:
   agents:
-    # Tier 0 — Orchestrator
     - brand-chief.md
-    # Tier 1 — Brand Strategy & Equity
-    - david-aaker.md
-    - kevin-keller.md
-    - jean-noel-kapferer.md
-    # Tier 1 — Positioning & Differentiation
-    - al-ries.md
-    - byron-sharp.md
-    - marty-neumeier.md
-    # Tier 1 — Brand Building & Communication
-    - donald-miller.md
-    - denise-yohn.md
-    - emily-heyward.md
-    # Tier 1 — Brand Identity & Expression
-    - alina-wheeler.md
-    - archetype-consultant.md
-    - naming-strategist.md
-    # Tier 2 — Specialized Support
-    - domain-scout.md
-    - miller-sticky-brand.md
+    - equity-mind.md
+    - position-mind.md
+    - identity-mind.md
   tasks:
-    # Brand Analysis
     - audit-brand.md
     - diagnose.md
     - review.md
-    # Brand Creation
     - create-positioning.md
     - generate-names.md
     - build-identity.md
@@ -66,52 +48,34 @@ components:
 config:
   extends: extend
 
-routing_matrix:
-  brand_equity:
-    primary: david-aaker
-    secondary: kevin-keller
-    triggers: ["brand equity", "brand value", "brand loyalty", "brand awareness", "brand associations"]
-  brand_identity:
-    primary: jean-noel-kapferer
-    secondary: alina-wheeler
-    triggers: ["brand identity", "identity prism", "brand DNA", "brand personality", "brand culture"]
-  positioning:
-    primary: al-ries
-    secondary: marty-neumeier
-    triggers: ["positioning", "category", "focus", "differentiation", "own a word"]
-  evidence_based:
-    primary: byron-sharp
-    secondary: kevin-keller
-    triggers: ["how brands grow", "mental availability", "physical availability", "distinctive assets"]
-  messaging:
-    primary: donald-miller
-    secondary: miller-sticky-brand
-    triggers: ["StoryBrand", "messaging", "one-liner", "brand script", "website copy"]
-  visual_identity:
-    primary: alina-wheeler
-    secondary: archetype-consultant
-    triggers: ["logo", "visual identity", "brand guidelines", "design system", "touchpoints"]
-  brand_culture:
-    primary: denise-yohn
-    secondary: donald-miller
-    triggers: ["brand culture", "employer brand", "internal brand", "fusion"]
-  startup_brand:
-    primary: emily-heyward
-    secondary: marty-neumeier
-    triggers: ["startup brand", "DTC brand", "launch brand", "new brand"]
-  luxury_brand:
-    primary: jean-noel-kapferer
-    secondary: david-aaker
-    triggers: ["luxury", "premium", "prestige", "luxury strategy"]
-  naming:
-    primary: naming-strategist
-    secondary: domain-scout
-    triggers: ["naming", "brand name", "rename", "name generation", "domain"]
-  archetype:
-    primary: archetype-consultant
-    secondary: jean-noel-kapferer
-    triggers: ["archetype", "brand personality", "brand character", "Jung"]
-  brand_architecture:
-    primary: david-aaker
-    secondary: kevin-keller
-    triggers: ["brand architecture", "sub-brands", "branded house", "house of brands", "portfolio"]
+compression:
+  version: 2.0.0
+  original_agents_count: 15
+  compressed_agents_count: 4
+  token_reduction_estimate: "~73%"
+  original_thinkers_preserved:
+    equity-mind: [David Aaker, Kevin Keller, Jean-Noel Kapferer, Byron Sharp]
+    position-mind: [Al Ries, Marty Neumeier, Donald Miller, miller-sticky-brand]
+    identity-mind: [Alina Wheeler, Denise Yohn, Emily Heyward, archetype-consultant, naming-strategist, domain-scout]
+  legacy_agent_files:
+    - david-aaker.md
+    - kevin-keller.md
+    - jean-noel-kapferer.md
+    - al-ries.md
+    - byron-sharp.md
+    - marty-neumeier.md
+    - donald-miller.md
+    - denise-yohn.md
+    - emily-heyward.md
+    - alina-wheeler.md
+    - archetype-consultant.md
+    - naming-strategist.md
+    - domain-scout.md
+    - miller-sticky-brand.md
+
+debate_protocol:
+  rounds:
+    - round_1: "equity → position → identity"
+    - round_2: "Cruzamento focado em tensão entre ciência, posicionamento e expressão"
+    - round_3: "Chief pergunta: qual a UMA frase de posicionamento?"
+    - synthesis: "Posicionamento + Equity + Identidade em pacote único"

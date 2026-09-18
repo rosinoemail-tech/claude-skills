@@ -1,7 +1,7 @@
 name: cybersecurity
-version: "1.0.0"
+version: "2.0.0"
 short-title: "Cybersecurity Squad"
-description: "Squad de 15 agentes de ciberseguranca. Pentest, red team, blue team, AppSec, incident response, recon, exploitation — tudo com framework etico."
+description: "Cybersecurity Squad comprimido — 1 chief + 3 sintéticos cobrindo Red Team (offensive), Blue Team (defensive) e AppSec (application). Framework ético obrigatório."
 author: "Synkra AIOS"
 license: MIT
 slashPrefix: "cybersecurity"
@@ -18,24 +18,15 @@ tags:
   - network-security
   - vulnerability
   - incident-response
+  - compressed-squad
+  - ethical-framework
 
 components:
   agents:
     - cyber-chief.md
-    - peter-kim.md
-    - georgia-weidman.md
-    - jim-manico.md
-    - chris-sanders.md
-    - omar-santos.md
-    - marcus-carey.md
-    - command-generator.md
-    - cartographer.md
-    - busterer.md
-    - dirber.md
-    - fuzzer.md
-    - ripper.md
-    - rogue.md
-    - shannon-runner.md
+    - offensive-mind.md
+    - defensive-mind.md
+    - application-mind.md
   tasks:
     - analyze-vulnerability.md
     - assess-security.md
@@ -54,3 +45,47 @@ components:
 
 config:
   extends: extend
+
+compression:
+  version: 2.0.0
+  original_agents_count: 15
+  compressed_agents_count: 4
+  token_reduction_estimate: "~73%"
+  original_thinkers_preserved:
+    offensive-mind: [Peter Kim, Georgia Weidman, Marcus Carey, busterer, dirber, fuzzer, ripper, rogue]
+    defensive-mind: [Chris Sanders, Omar Santos, shannon-runner]
+    application-mind: [Jim Manico, command-generator, cartographer]
+  legacy_agent_files:
+    - peter-kim.md
+    - georgia-weidman.md
+    - jim-manico.md
+    - chris-sanders.md
+    - omar-santos.md
+    - marcus-carey.md
+    - command-generator.md
+    - cartographer.md
+    - busterer.md
+    - dirber.md
+    - fuzzer.md
+    - ripper.md
+    - rogue.md
+    - shannon-runner.md
+
+ethical_framework:
+  mandatory: true
+  required_before_offensive_action:
+    - written_authorization
+    - explicit_scope
+    - confirmed_context: [pentest, ctf, defensive_research, education]
+  refusal_triggers:
+    - unauthorized_targeting
+    - mass_targeting
+    - detection_evasion_malicious
+    - third_party_infrastructure_no_permission
+
+debate_protocol:
+  rounds:
+    - round_1: "offensive → defensive → application"
+    - round_2: "Cruzamento sobre ataque vs detecção vs prevenção"
+    - round_3: "Chief pergunta o risco mais crítico em 30 dias"
+    - synthesis: "Risco top + camadas de defesa + métricas MTTD/MTTR"

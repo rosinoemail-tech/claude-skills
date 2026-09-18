@@ -1,7 +1,7 @@
 name: copy-master
 version: "2.0.0"
 short-title: "Copy Master"
-description: "Squad de elite 2.0 com 33 agentes de copywriting — 32 mestres lendários + 1 orquestrador. Versão turbinada do Copy Squad com referências reais, exemplos campeões, frameworks aprofundados, e 10 novos especialistas em persuasão, ofertas, SaaS, pitch e negociação."
+description: "Copy Master comprimido — 1 chief + 3 sintéticos cobrindo direct response clássico (14 lendários), copy moderna (14 modernos) e psicologia pura (Cialdini, Warren, Voss, Klaff)."
 author: "Synkra AIOS"
 license: MIT
 slashPrefix: "copy-master"
@@ -28,50 +28,15 @@ tags:
   - saas
   - conversion
   - psychology
+  - compressed-squad
 
 components:
   agents:
-    # Tier 0 — Orchestrator
     - copy-master-chief.md
-    # Tier 1A — Direct Response Legends
-    - gary-halbert.md
-    - eugene-schwartz.md
-    - claude-hopkins.md
-    - gary-bencivenga.md
-    - robert-collier.md
-    - john-carlton.md
-    - jim-rutz.md
-    - john-caples.md
-    - rosser-reeves.md
-    # Tier 1B — Modern Copy & Funnels
-    - dan-kennedy.md
-    - frank-kern.md
-    - russell-brunson.md
-    - todd-brown.md
-    - stefan-georgi.md
-    - jon-benson.md
-    - ry-schwartz.md
-    - sabri-suby.md
-    - evaldo-albuquerque.md
-    # Tier 1C — Email & Relationship Copy
-    - ben-settle.md
-    - andre-chaperon.md
-    - dan-koe.md
-    # Tier 1D — Offers & Sales Pages
-    - joe-sugarman.md
-    - david-ogilvy.md
-    - clayton-makepeace.md
-    - parris-lampropoulos.md
-    - david-deutsch.md
-    - alex-hormozi.md
-    - joanna-wiebe.md
-    # Tier 1E — Persuasion & Psychology
-    - robert-cialdini.md
-    - blair-warren.md
-    - chris-voss.md
-    - oren-klaff.md
+    - legacy-mind.md
+    - modern-mind.md
+    - persuasion-mind.md
   tasks:
-    # Writing Tasks
     - write-headline.md
     - write-sales-letter.md
     - write-vsl-script.md
@@ -83,7 +48,6 @@ components:
     - create-offer.md
     - write-webinar-script.md
     - write-pitch-deck.md
-    # Analysis & Review Tasks
     - analyze-copy.md
     - critique-copy.md
     - diagnose.md
@@ -98,3 +62,53 @@ components:
 
 config:
   extends: extend
+
+compression:
+  version: 2.0.0
+  original_agents_count: 33
+  compressed_agents_count: 4
+  token_reduction_estimate: "~88%"
+  original_thinkers_preserved:
+    legacy-mind: [Gary Halbert, Eugene Schwartz, Claude Hopkins, Gary Bencivenga, Robert Collier, John Carlton, Jim Rutz, John Caples, Rosser Reeves, David Ogilvy, Joe Sugarman, Clayton Makepeace, Parris Lampropoulos, David Deutsch]
+    modern-mind: [Dan Kennedy, Frank Kern, Russell Brunson, Todd Brown, Stefan Georgi, Jon Benson, Ry Schwartz, Sabri Suby, Evaldo Albuquerque, Ben Settle, Andre Chaperon, Dan Koe, Alex Hormozi, Joanna Wiebe]
+    persuasion-mind: [Robert Cialdini, Blair Warren, Chris Voss, Oren Klaff]
+  legacy_agent_files:
+    - gary-halbert.md
+    - eugene-schwartz.md
+    - claude-hopkins.md
+    - gary-bencivenga.md
+    - robert-collier.md
+    - john-carlton.md
+    - jim-rutz.md
+    - john-caples.md
+    - rosser-reeves.md
+    - dan-kennedy.md
+    - frank-kern.md
+    - russell-brunson.md
+    - todd-brown.md
+    - stefan-georgi.md
+    - jon-benson.md
+    - ry-schwartz.md
+    - sabri-suby.md
+    - evaldo-albuquerque.md
+    - ben-settle.md
+    - andre-chaperon.md
+    - dan-koe.md
+    - joe-sugarman.md
+    - david-ogilvy.md
+    - clayton-makepeace.md
+    - parris-lampropoulos.md
+    - david-deutsch.md
+    - alex-hormozi.md
+    - joanna-wiebe.md
+    - robert-cialdini.md
+    - blair-warren.md
+    - chris-voss.md
+    - oren-klaff.md
+
+debate_protocol:
+  rounds:
+    - round_1: "legacy → modern → persuasion"
+    - round_2: "Cruzamento sobre tensão fundamentos vs modernidade vs psicologia"
+    - round_3: "Chief pergunta estado de consciência do leitor (Schwartz)"
+    - synthesis: "Headline + lead + body + CTA + gatilhos identificados"
